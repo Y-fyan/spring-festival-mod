@@ -36,6 +36,12 @@ public final class ModNetworking {
                 FountainBurstPayload.STREAM_CODEC,
                 (payload, context) -> context.enqueueWork(() -> ClientParticleHandler.handleFountainBurst(payload))
         );
+
+        registrar.playToClient(
+                CountdownBurstPayload.TYPE,
+                CountdownBurstPayload.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> ClientParticleHandler.handleCountdownBurst(payload))
+        );
     }
 
     public static void broadcastFireworkBurst(ServerLevel level, FireworkBurstPayload payload) {
@@ -44,5 +50,9 @@ public final class ModNetworking {
 
     public static void broadcastFountainBurst(ServerLevel level, FountainBurstPayload payload) {
         PacketDistributor.sendToPlayersNear(level, null, payload.x(), payload.y(), payload.z(), 96.0D, payload);
+    }
+
+    public static void broadcastCountdownBurst(ServerLevel level, CountdownBurstPayload payload) {
+        PacketDistributor.sendToPlayersNear(level, null, payload.x(), payload.y(), payload.z(), 220.0D, payload);
     }
 }

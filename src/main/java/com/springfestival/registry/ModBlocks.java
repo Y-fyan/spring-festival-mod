@@ -5,6 +5,7 @@ import com.springfestival.couplet.CoupletBlock;
 import com.springfestival.couplet.CoupletTableBlock;
 import com.springfestival.couplet.CoupletType;
 import com.springfestival.decoration.ChineseLanternBlock;
+import com.springfestival.firework.CountdownFireworkBlock;
 import com.springfestival.firework.FirecrackerStringBlock;
 import com.springfestival.firework.FireworkCakeBlock;
 import com.springfestival.firework.FountainFireworkBlock;
@@ -95,6 +96,14 @@ public final class ModBlocks {
                     .noOcclusion()
                     .lightLevel(state -> state.getValue(FirecrackerStringBlock.LIT) ? 12 : 0)
                     .pushReaction(PushReaction.DESTROY)));
+
+    public static final DeferredBlock<CountdownFireworkBlock> COUNTDOWN_FIREWORK = BLOCKS.register("countdown_firework",
+            () -> new CountdownFireworkBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_RED)
+                    .strength(1.4F)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .lightLevel(state -> state.getValue(CountdownFireworkBlock.LIT) ? 14 : 0)));
 
     private ModBlocks() {}
 }

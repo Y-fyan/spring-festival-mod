@@ -7,12 +7,16 @@ import com.springfestival.couplet.CoupletInk;
 import com.springfestival.couplet.CoupletPresets;
 import com.springfestival.couplet.CoupletStyle;
 import com.springfestival.couplet.CoupletType;
+import com.springfestival.firework.CountdownDigits;
+import com.springfestival.firework.CountdownTimeHelper;
 import com.springfestival.firework.FireworkPalette;
 import com.springfestival.firework.FireworkPattern;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.util.Map;
 import java.util.stream.Stream;
 
@@ -106,7 +110,8 @@ class CoupletAndFireworkTest {
                 Map.entry("springfestival:firework_cake", 16),
                 Map.entry("springfestival:grand_mortar", 16),
                 Map.entry("springfestival:fountain_firework", 16),
-                Map.entry("springfestival:firecracker_string", 32)
+                Map.entry("springfestival:firecracker_string", 32),
+                Map.entry("springfestival:countdown_firework", 16)
         );
         Path recipeDir = Path.of("src/main/resources/data/springfestival/recipe");
         assertTrue(Files.isDirectory(recipeDir));
@@ -123,7 +128,48 @@ class CoupletAndFireworkTest {
                         "Recipe " + p.getFileName() + " outputs " + count + " of " + id + " but maxStackSize is " + max);
                 checked++;
             }
-            assertEquals(18, checked);
+            assertEquals(19, checked);
+        }
+    }
+
+    @Test
+    void testCountdownTimeAndBurstLeadCompensation() {
+        ZoneId zone = ZoneId.of("Asia/Shanghai");
+        long t30Before = ZonedDateTime.of(2026, 12, 31, 23, 59, 30, 0, zone).toInstant().toEpochMilli();
+        long target = CountdownTimeHelper.nextNewYearEpochMillis(t30Before, zone);
+        assertEquals(2027, CountdownTimeHelper.yearOf(target, zone));
+        assertEquals(30_000L, target - t30Before);
+
+        // Right at midnight rolls over to next year
+        assertEquals(2028, CountdownTimeHelper.yearOf(CountdownTimeHelper.nextNewYearEpochMillis(target, zone), zone));
+
+        // Verify every launch time + nominal flight time equals exact burst second (0 ms drift!)
+        for (int s = 30; s >= 0; s--) {
+            long burst = CountdownTimeHelper.burstEpochMillis(target, s);
+            long launch = CountdownTimeHelper.launchEpochMillis(target, s);
+            assertEquals(burst, launch + CountdownTimeHelper.NOMINAL_FLIGHT_MS);
+            assertEquals(target - s * 1000L, burst);
+            assertEquals(CountdownTimeHelper.NOMINAL_FLIGHT_TICKS, CountdownTimeHelper.computeFlightTicks(launch, burst));
+        }
+
+        // Verify velocity solver converges near target height (~36 blocks)
+        int ticks = CountdownTimeHelper.NOMINAL_FLIGHT_TICKS;
+        double vy = CountdownTimeHelper.computeLaunchVelocityY(ticks, 36.0);
+        double y = 0.0;
+        for (int i = 0; i < ticks; i++) {
+            y += vy;
+            vy = vy * 0.972 - 0.008;
+        }
+        assertEquals(36.0, y, 0.25);
+
+        // Verify 5x7 digit font covers 0..9
+        for (char c = '0'; c <= '9'; c++) {
+            assertTrue(CountdownDigits.isSupported(c));
+            String[] g = CountdownDigits.glyph(c);
+            assertEquals(CountdownDigits.HEIGHT, g.length);
+            for (String row : g) {
+                assertEquals(CountdownDigits.WIDTH, row.length());
+            }
         }
     }
 }

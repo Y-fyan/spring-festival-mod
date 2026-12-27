@@ -63,6 +63,7 @@ public final class ModCreativeTabs {
                         output.accept(withMortar(FireworkPalette.IMPERIAL_JADE, FireworkPattern.BROCADE));
                         output.accept(ModItems.FOUNTAIN_FIREWORK.get());
                         output.accept(ModItems.FIRECRACKER_STRING.get());
+                        output.accept(ModItems.COUNTDOWN_FIREWORK.get());
                     })
                     .build());
 

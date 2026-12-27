@@ -2,6 +2,7 @@ package com.springfestival.registry;
 
 import com.springfestival.SpringFestivalMod;
 import com.springfestival.couplet.CoupletBlockEntity;
+import com.springfestival.firework.CountdownFireworkBlockEntity;
 import com.springfestival.firework.FirecrackerStringBlockEntity;
 import com.springfestival.firework.FireworkCakeBlockEntity;
 import com.springfestival.firework.FountainFireworkBlockEntity;
@@ -45,6 +46,12 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("firecracker_string", () -> BlockEntityType.Builder.of(
                     FirecrackerStringBlockEntity::new,
                     ModBlocks.FIRECRACKER_STRING.get()
+            ).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CountdownFireworkBlockEntity>> COUNTDOWN_FIREWORK =
+            BLOCK_ENTITIES.register("countdown_firework", () -> BlockEntityType.Builder.of(
+                    CountdownFireworkBlockEntity::new,
+                    ModBlocks.COUNTDOWN_FIREWORK.get()
             ).build(null));
 
     private ModBlockEntities() {}

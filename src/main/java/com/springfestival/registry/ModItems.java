@@ -79,5 +79,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> FIRECRACKER_STRING = ITEMS.register("firecracker_string",
             () -> new BlockItem(ModBlocks.FIRECRACKER_STRING.get(), new Item.Properties().stacksTo(32)));
 
+    public static final DeferredItem<BlockItem> COUNTDOWN_FIREWORK = ITEMS.register("countdown_firework",
+            () -> new BlockItem(ModBlocks.COUNTDOWN_FIREWORK.get(), new Item.Properties().stacksTo(16)));
+
     private ModItems() {}
 }

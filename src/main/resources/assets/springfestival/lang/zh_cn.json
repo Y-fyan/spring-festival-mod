@@ -18,6 +18,8 @@
   "block.springfestival.grand_mortar": "巨型高空礼花炮筒",
   "block.springfestival.fountain_firework": "满天星喷泉烟花",
   "block.springfestival.firecracker_string": "新春连环挂鞭炮",
+  "block.springfestival.countdown_firework": "新年倒计时礼花炮台",
   "entity.springfestival.handheld_shell": "手持礼花弹",
-  "entity.springfestival.grand_mortar_shell": "巨型礼花弹"
+  "entity.springfestival.grand_mortar_shell": "巨型礼花弹",
+  "entity.springfestival.countdown_shell": "倒计时礼花弹"
 }

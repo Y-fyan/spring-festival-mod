@@ -1,8 +1,10 @@
 package com.springfestival.client;
 
+import com.springfestival.firework.CountdownDigits;
 import com.springfestival.firework.FireworkPalette;
 import com.springfestival.firework.FireworkPattern;
 import com.springfestival.firework.SparklerItem;
+import com.springfestival.network.CountdownBurstPayload;
 import com.springfestival.network.FireworkBurstPayload;
 import com.springfestival.network.FountainBurstPayload;
 import net.minecraft.client.Minecraft;
@@ -244,6 +246,76 @@ public final class ClientParticleHandler {
             double s = (0.52 + RNG.nextDouble() * 0.16) * scale;
             addSpark(level, x, y, z, Math.sin(phi) * Math.cos(theta) * s, Math.cos(phi) * s, Math.sin(phi) * Math.sin(theta) * s,
                     0xFFFFF4C0, 0xFFFFB020, 0.22F, 50 + RNG.nextInt(20), 0.18F, 0.93F, true, false);
+        }
+    }
+
+    public static void handleCountdownBurst(CountdownBurstPayload payload) {
+        Minecraft mc = Minecraft.getInstance();
+        ClientLevel level = mc.level;
+        if (level == null || sparkSprites == null || bloomSprites == null) {
+            return;
+        }
+        String text = payload.text();
+        if (text == null || text.isEmpty()) {
+            return;
+        }
+        double x = payload.x();
+        double y = payload.y();
+        double z = payload.z();
+        FireworkPalette palette = payload.palette();
+        float scale = payload.scale();
+        double yawRad = Math.toRadians(payload.yaw());
+        double rightX = -Math.cos(yawRad);
+        double rightZ = -Math.sin(yawRad);
+
+        int len = text.length();
+        boolean isSingle = (len == 1);
+        boolean isYear = (len >= 4);
+        double step = (isYear ? 0.044 : (isSingle ? 0.088 : 0.068)) * scale;
+        double digitAdvance = (CountdownDigits.WIDTH + 1.6) * step;
+        double totalWidth = (len - 1) * digitAdvance + (CountdownDigits.WIDTH - 1) * step;
+
+        // Luminous sky flash
+        addBloom(level, x, y, z, 0xFFFFF5D0, (isYear ? 3.2F : 2.1F) * scale, isYear ? 14 : 10);
+        addBloom(level, x, y, z, palette.primaryColor(), (isYear ? 4.4F : 2.9F) * scale, isYear ? 18 : 13);
+
+        for (int idx = 0; idx < len; idx++) {
+            String[] glyph = CountdownDigits.glyph(text.charAt(idx));
+            if (glyph == null) {
+                continue;
+            }
+            double digitStartX = -totalWidth / 2.0 + idx * digitAdvance;
+            for (int r = 0; r < glyph.length; r++) {
+                String row = glyph[r];
+                for (int c = 0; c < row.length(); c++) {
+                    if (row.charAt(c) == '#') {
+                        double lx = digitStartX + c * step;
+                        double ly = ((CountdownDigits.HEIGHT - 1) / 2.0 - r) * step;
+                        int col = isYear
+                                ? (r % 2 == 0 ? 0xFFFFEE88 : 0xFFFF4A2A)
+                                : (isSingle ? 0xFFFFF4C0 : palette.pick(idx + r));
+                        int endCol = isYear ? 0xFFFF9020 : palette.secondaryColor();
+                        float pSize = (isYear ? 0.36F : (isSingle ? 0.42F : 0.34F)) * Math.min(scale, 2.0F);
+                        int maxAge = isYear ? (78 + RNG.nextInt(14)) : (isSingle ? 24 : 22);
+                        addSpark(level, x, y, z, lx * rightX, ly, lx * rightZ,
+                                col, endCol, pSize, maxAge, 0.012F, isYear ? 0.96F : 0.945F, true, false);
+                    }
+                }
+            }
+        }
+
+        // Dramatic ring frame around final single-digit countdown (9..1)!
+        if (isSingle) {
+            int ringCount = 52;
+            double radius = 0.46 * scale;
+            for (int i = 0; i < ringCount; i++) {
+                double a = (Math.PI * 2.0 * i) / ringCount;
+                double rx = Math.cos(a) * radius;
+                double ry = Math.sin(a) * radius;
+                int col = i % 2 == 0 ? palette.primaryColor() : 0xFFFFD84D;
+                addSpark(level, x, y, z, rx * rightX, ry, rx * rightZ,
+                        col, 0xFFFF7A22, 0.28F * Math.min(scale, 1.8F), 24, 0.025F, 0.94F, true, i % 6 == 0);
+            }
         }
     }
 

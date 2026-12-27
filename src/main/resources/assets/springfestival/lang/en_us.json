@@ -18,6 +18,8 @@
   "block.springfestival.grand_mortar": "Grand Aerial Mortar",
   "block.springfestival.fountain_firework": "Starlight Fountain Firework",
   "block.springfestival.firecracker_string": "Firecracker String",
+  "block.springfestival.countdown_firework": "New Year Countdown Firework",
   "entity.springfestival.handheld_shell": "Handheld Firework Shell",
-  "entity.springfestival.grand_mortar_shell": "Grand Mortar Shell"
+  "entity.springfestival.grand_mortar_shell": "Grand Mortar Shell",
+  "entity.springfestival.countdown_shell": "Countdown Firework Shell"
 }

@@ -628,6 +628,66 @@ def gen_pure_white():
     img = Image.new("RGBA", (16, 16), (255, 255, 255, 255))
     save(img, TEX_BLOCK / "couplet_white.png")
 
+def gen_countdown_firework():
+    # Side: regal crimson & gold launcher with a glowing golden clock dial face!
+    side = new_img()
+    px = side.load()
+    for y in range(16):
+        for x in range(16):
+            if y in (0, 15) or x in (0, 15):
+                px[x, y] = GOLD_DARK
+            elif y in (1, 14) or x in (1, 14):
+                px[x, y] = GOLD_MAIN
+            else:
+                px[x, y] = RED_DEEP if (x + y) % 5 == 0 else RED_MAIN
+    # Golden clock dial circle centered
+    for y in range(16):
+        for x in range(16):
+            r = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            if 4.0 <= r <= 5.1:
+                px[x, y] = GOLD_BRIGHT if (x + y) % 2 == 0 else GOLD_MAIN
+            elif r < 4.0:
+                px[x, y] = rgba("#1E1216")
+    # Clock hands pointing nearly to midnight (12 o'clock!)
+    for (hx, hy) in [(7, 4), (7, 5), (7, 6), (7, 7), (8, 7), (8, 5), (8, 4)]:
+        px[hx, hy] = GOLD_WHITE if (hx, hy) in ((7, 4), (7, 7)) else GOLD_BRIGHT
+    # Corner tick marks
+    for (tx, ty) in [(4, 7), (11, 7), (7, 11), (8, 11)]:
+        px[tx, ty] = GOLD_MAIN
+    save(side, TEX_BLOCK / "countdown_side.png")
+
+    # Side lit: dial glows warm white-gold!
+    side_lit = side.copy()
+    lpx = side_lit.load()
+    for y in range(16):
+        for x in range(16):
+            r = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            if r < 4.0:
+                lpx[x, y] = rgba("#4E2012") if (x, y) not in ((7, 4), (7, 5), (7, 6), (7, 7), (8, 7)) else GOLD_WHITE
+            elif 4.0 <= r <= 5.1:
+                lpx[x, y] = GOLD_WHITE if (x + y) % 2 == 0 else GOLD_BRIGHT
+    save(side_lit, TEX_BLOCK / "countdown_side_lit.png")
+
+    # Top: golden compass ring + dark mortar launch bore
+    top = new_img()
+    px = top.load()
+    for y in range(16):
+        for x in range(16):
+            r = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            if x in (0, 15) or y in (0, 15):
+                px[x, y] = GOLD_MAIN
+            elif r < 3.6:
+                px[x, y] = INK_BLACK
+            elif r < 4.8:
+                px[x, y] = CHAR_LIGHT
+            elif r < 6.4:
+                px[x, y] = GOLD_BRIGHT if (int(x) + int(y)) % 2 == 0 else GOLD_MAIN
+            else:
+                px[x, y] = RED_MAIN
+    px[7, 7] = GOLD_WHITE
+    px[8, 7] = rgba("#FF8833")
+    save(top, TEX_BLOCK / "countdown_top.png")
+
 # ---------------------------------------------------------------------------
 # PARTICLES (white base so vertex color tints them brightly!)
 # ---------------------------------------------------------------------------
@@ -736,6 +796,7 @@ if __name__ == "__main__":
     gen_fountain_firework()
     gen_firecracker_string()
     gen_pure_white()
+    gen_countdown_firework()
 
     gen_particle_spark()
     gen_particle_bloom()

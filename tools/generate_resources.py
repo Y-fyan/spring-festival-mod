@@ -297,6 +297,71 @@ write_json(ASSETS / "models" / "item" / "firecracker_string.json", {
     "textures": {"layer0": "springfestival:item/firecracker_string"}
 })
 
+# Countdown Firework Launcher (rotatable + lit dial!)
+write_json(ASSETS / "blockstates" / "countdown_firework.json", {
+    "variants": {
+        "facing=north,lit=false": {"model": "springfestival:block/countdown_firework"},
+        "facing=south,lit=false": {"model": "springfestival:block/countdown_firework", "y": 180},
+        "facing=west,lit=false":  {"model": "springfestival:block/countdown_firework", "y": 270},
+        "facing=east,lit=false":  {"model": "springfestival:block/countdown_firework", "y": 90},
+        "facing=north,lit=true":  {"model": "springfestival:block/countdown_firework_lit"},
+        "facing=south,lit=true":  {"model": "springfestival:block/countdown_firework_lit", "y": 180},
+        "facing=west,lit=true":   {"model": "springfestival:block/countdown_firework_lit", "y": 270},
+        "facing=east,lit=true":   {"model": "springfestival:block/countdown_firework_lit", "y": 90}
+    }
+})
+def countdown_model(side_tex):
+    return {
+        "textures": {
+            "side": side_tex,
+            "top": "springfestival:block/countdown_top",
+            "base": "springfestival:block/couplet_table_bottom",
+            "particle": side_tex
+        },
+        "elements": [
+            # Wide stepped pedestal base
+            {
+                "from": [1, 0, 1], "to": [15, 4, 15],
+                "faces": {
+                    "up":    {"uv": [0, 0, 16, 16], "texture": "#base"},
+                    "down":  {"uv": [0, 0, 16, 16], "texture": "#base"},
+                    "north": {"uv": [0, 12, 16, 16], "texture": "#side"},
+                    "south": {"uv": [0, 12, 16, 16], "texture": "#side"},
+                    "west":  {"uv": [0, 12, 16, 16], "texture": "#side"},
+                    "east":  {"uv": [0, 12, 16, 16], "texture": "#side"}
+                }
+            },
+            # Main clock-dial launcher body
+            {
+                "from": [2, 4, 2], "to": [14, 13, 14],
+                "faces": {
+                    "up":    {"uv": [0, 0, 16, 16], "texture": "#top"},
+                    "north": {"uv": [0, 0, 16, 16], "texture": "#side"},
+                    "south": {"uv": [0, 0, 16, 16], "texture": "#side"},
+                    "west":  {"uv": [0, 0, 16, 16], "texture": "#side"},
+                    "east":  {"uv": [0, 0, 16, 16], "texture": "#side"}
+                }
+            },
+            # Upper mortar muzzle ring
+            {
+                "from": [5, 13, 5], "to": [11, 16, 11],
+                "faces": {
+                    "up":    {"uv": [2, 2, 14, 14], "texture": "#top"},
+                    "north": {"uv": [3, 0, 13, 4], "texture": "#side"},
+                    "south": {"uv": [3, 0, 13, 4], "texture": "#side"},
+                    "west":  {"uv": [3, 0, 13, 4], "texture": "#side"},
+                    "east":  {"uv": [3, 0, 13, 4], "texture": "#side"}
+                }
+            }
+        ]
+    }
+write_json(ASSETS / "models" / "block" / "countdown_firework.json",
+           countdown_model("springfestival:block/countdown_side"))
+write_json(ASSETS / "models" / "block" / "countdown_firework_lit.json",
+           countdown_model("springfestival:block/countdown_side_lit"))
+write_json(ASSETS / "models" / "item" / "countdown_firework.json",
+           {"parent": "springfestival:block/countdown_firework"})
+
 # ---------------------------------------------------------------------------
 # ITEM MODELS (simple + lit sparkler overrides!)
 # ---------------------------------------------------------------------------
@@ -326,7 +391,7 @@ for sp in ("golden_sparkler", "crimson_sparkler", "rainbow_sparkler"):
 # ---------------------------------------------------------------------------
 # LOOT TABLES (1.21.1 singular loot_table/blocks/)
 # ---------------------------------------------------------------------------
-for simple_block in ("couplet_table", "chinese_lantern", "fountain_firework", "firecracker_string"):
+for simple_block in ("couplet_table", "chinese_lantern", "fountain_firework", "firecracker_string", "countdown_firework"):
     write_json(DATA / "loot_table" / "blocks" / f"{simple_block}.json", {
         "type": "minecraft:block",
         "pools": [{
@@ -521,6 +586,18 @@ shaped("firecracker_string", [
     "P": {"item": "minecraft:gunpowder"}
 }, "springfestival:firecracker_string", 4)
 
+shaped("countdown_firework", [
+    "GCG",
+    "RPR",
+    "IPI"
+], {
+    "G": {"item": "minecraft:gold_ingot"},
+    "C": {"item": "minecraft:clock"},
+    "R": {"item": "springfestival:red_paper"},
+    "P": {"item": "minecraft:gunpowder"},
+    "I": {"item": "minecraft:iron_ingot"}
+}, "springfestival:countdown_firework", 1)
+
 # ---------------------------------------------------------------------------
 # LOCALIZATIONS (zh_cn & en_us)
 # ---------------------------------------------------------------------------
@@ -548,9 +625,11 @@ zh_cn = {
     "block.springfestival.grand_mortar": "巨型高空礼花炮筒",
     "block.springfestival.fountain_firework": "满天星喷泉烟花",
     "block.springfestival.firecracker_string": "新春连环挂鞭炮",
+    "block.springfestival.countdown_firework": "新年倒计时礼花炮台",
 
     "entity.springfestival.handheld_shell": "手持礼花弹",
-    "entity.springfestival.grand_mortar_shell": "巨型礼花弹"
+    "entity.springfestival.grand_mortar_shell": "巨型礼花弹",
+    "entity.springfestival.countdown_shell": "倒计时礼花弹"
 }
 en_us = {
     "itemGroup.springfestival": "Spring Festival Celebration",
@@ -576,9 +655,11 @@ en_us = {
     "block.springfestival.grand_mortar": "Grand Aerial Mortar",
     "block.springfestival.fountain_firework": "Starlight Fountain Firework",
     "block.springfestival.firecracker_string": "Firecracker String",
+    "block.springfestival.countdown_firework": "New Year Countdown Firework",
 
     "entity.springfestival.handheld_shell": "Handheld Firework Shell",
-    "entity.springfestival.grand_mortar_shell": "Grand Mortar Shell"
+    "entity.springfestival.grand_mortar_shell": "Grand Mortar Shell",
+    "entity.springfestival.countdown_shell": "Countdown Firework Shell"
 }
 
 write_json(ASSETS / "lang" / "zh_cn.json", zh_cn)

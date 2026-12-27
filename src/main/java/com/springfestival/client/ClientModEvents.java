@@ -37,6 +37,7 @@ public final class ClientModEvents {
         event.registerBlockEntityRenderer(ModBlockEntities.COUPLET.get(), CoupletBlockEntityRenderer::new);
         event.registerEntityRenderer(ModEntities.HANDHELD_SHELL.get(), EmptyProjectileRenderer::new);
         event.registerEntityRenderer(ModEntities.GRAND_MORTAR_SHELL.get(), EmptyProjectileRenderer::new);
+        event.registerEntityRenderer(ModEntities.COUNTDOWN_SHELL.get(), EmptyProjectileRenderer::new);
     }
 
     @SubscribeEvent
