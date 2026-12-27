@@ -26,6 +26,7 @@ public final class ModCreativeTabs {
                         // Materials & Bench
                         output.accept(ModItems.COUPLET_TABLE.get());
                         output.accept(ModItems.RED_PAPER.get());
+                        output.accept(ModItems.RED_ENVELOPE.get());
                         output.accept(ModItems.GOLD_INK.get());
                         output.accept(ModItems.CALLIGRAPHY_BRUSH.get());
                         output.accept(ModItems.CHINESE_LANTERN.get());

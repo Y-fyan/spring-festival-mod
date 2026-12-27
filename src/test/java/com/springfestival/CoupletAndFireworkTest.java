@@ -95,6 +95,7 @@ class CoupletAndFireworkTest {
         // Matches Item.Properties#stacksTo in ModItems.java (STRICT_CODEC rejects count > maxStackSize!)
         Map<String, Integer> maxStacks = Map.ofEntries(
                 Map.entry("springfestival:red_paper", 64),
+                Map.entry("springfestival:red_envelope", 1),
                 Map.entry("springfestival:gold_ink", 64),
                 Map.entry("springfestival:calligraphy_brush", 1),
                 Map.entry("springfestival:couplet_table", 64),
@@ -128,7 +129,7 @@ class CoupletAndFireworkTest {
                         "Recipe " + p.getFileName() + " outputs " + count + " of " + id + " but maxStackSize is " + max);
                 checked++;
             }
-            assertEquals(19, checked);
+            assertEquals(20, checked);
         }
     }
 

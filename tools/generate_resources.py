@@ -365,7 +365,7 @@ write_json(ASSETS / "models" / "item" / "countdown_firework.json",
 # ---------------------------------------------------------------------------
 # ITEM MODELS (simple + lit sparkler overrides!)
 # ---------------------------------------------------------------------------
-for simple in ("red_paper", "gold_ink", "calligraphy_brush", "roman_candle", "gatling_firework"):
+for simple in ("red_paper", "red_envelope", "gold_ink", "calligraphy_brush", "roman_candle", "gatling_firework"):
     parent = "minecraft:item/handheld" if simple in ("calligraphy_brush", "roman_candle", "gatling_firework") else "minecraft:item/generated"
     write_json(ASSETS / "models" / "item" / f"{simple}.json", {
         "parent": parent,
@@ -426,6 +426,11 @@ shapeless("red_paper", [
     {"item": "minecraft:paper"}, {"item": "minecraft:paper"},
     {"item": "minecraft:red_dye"}
 ], "springfestival:red_paper", 4)
+
+shapeless("red_envelope", [
+    {"item": "springfestival:red_paper"},
+    {"item": "minecraft:gold_nugget"}
+], "springfestival:red_envelope")
 
 shapeless("gold_ink", [
     {"item": "minecraft:black_dye"},
@@ -606,6 +611,11 @@ zh_cn = {
     "container.springfestival.couplet_table": "春联与福字书写台",
 
     "item.springfestival.red_paper": "洒金红宣纸",
+    "item.springfestival.red_envelope": "红包",
+    "item.springfestival.red_envelope.pack": "主手拿红包，副手放礼物，潜行右键装入整组",
+    "item.springfestival.red_envelope.open": "已封好 · 主手拿红包，松开潜行后右键拆开",
+    "item.springfestival.red_envelope.sealed": "红包已封好，可以送人了！",
+    "item.springfestival.red_envelope.invalid": "无法装入或取出该物品。红包不能嵌套。",
     "item.springfestival.gold_ink": "鎏金墨汁",
     "item.springfestival.calligraphy_brush": "狼毫年画笔",
 
@@ -636,6 +646,11 @@ en_us = {
     "container.springfestival.couplet_table": "Couplet & Fu Writing Desk",
 
     "item.springfestival.red_paper": "Gold-Flecked Red Paper",
+    "item.springfestival.red_envelope": "Red Envelope",
+    "item.springfestival.red_envelope.pack": "Sneak and use in main hand to seal the entire offhand stack",
+    "item.springfestival.red_envelope.open": "Sealed · Use in main hand without sneaking to open",
+    "item.springfestival.red_envelope.sealed": "Envelope sealed and ready to give!",
+    "item.springfestival.red_envelope.invalid": "Cannot transfer this item. Envelopes cannot be nested.",
     "item.springfestival.gold_ink": "Gold Calligraphy Ink",
     "item.springfestival.calligraphy_brush": "Calligraphy Brush",
 

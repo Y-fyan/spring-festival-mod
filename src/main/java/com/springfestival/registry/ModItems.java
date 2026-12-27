@@ -9,6 +9,7 @@ import com.springfestival.firework.FireworkPattern;
 import com.springfestival.firework.GatlingFireworkItem;
 import com.springfestival.firework.RomanCandleItem;
 import com.springfestival.firework.SparklerItem;
+import com.springfestival.gift.RedEnvelopeItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -20,6 +21,9 @@ public final class ModItems {
     // Crafting materials & tools
     public static final DeferredItem<Item> RED_PAPER = ITEMS.register("red_paper",
             () -> new Item(new Item.Properties()));
+
+    public static final DeferredItem<RedEnvelopeItem> RED_ENVELOPE = ITEMS.register("red_envelope",
+            () -> new RedEnvelopeItem(new Item.Properties().stacksTo(1)));
 
     public static final DeferredItem<Item> GOLD_INK = ITEMS.register("gold_ink",
             () -> new Item(new Item.Properties()));
