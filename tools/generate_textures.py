@@ -625,7 +625,7 @@ def gen_firecracker_string():
     save(img, TEX_BLOCK / "firecracker_string.png")
 
 def gen_pure_white():
-    img = Image.new("RGBA", (4, 4), (255, 255, 255, 255))
+    img = Image.new("RGBA", (16, 16), (255, 255, 255, 255))
     save(img, TEX_BLOCK / "couplet_white.png")
 
 # ---------------------------------------------------------------------------

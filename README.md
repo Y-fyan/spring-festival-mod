@@ -52,5 +52,5 @@
 | ![7 种大型高空礼花图案](docs/previews/preview_fireworks_night_sky.png) | ![仙女棒 / 手持烟花 / 喷泉 / 鞭炮](docs/previews/preview_handheld_and_ground.png) |
 
 ## 安装与编译产物
-- 可直接从 [Releases](../../releases) 下载编译好的 `springfestival-1.0.0.jar`，放入 `.minecraft/mods` 目录即可游玩（需 NeoForge 1.21.1）。
-- 本地自行编译：运行 `.\gradlew.bat build`（JDK 21），产物位于 `build/libs/springfestival-1.0.0.jar`。
+- 可直接从 [Releases](../../releases) 下载编译好的 `springfestival-1.0.1.jar`，放入 `.minecraft/mods` 目录即可游玩（需 NeoForge 1.21.1）。
+- 本地自行编译：运行 `.\gradlew.bat build`（JDK 21），产物位于 `build/libs/springfestival-1.0.1.jar`。

@@ -441,7 +441,7 @@ shaped("golden_sparkler", [
     "G": {"item": "minecraft:gold_nugget"},
     "P": {"item": "minecraft:gunpowder"},
     "S": {"item": "minecraft:stick"}
-}, "springfestival:golden_sparkler", 4)
+}, "springfestival:golden_sparkler", 1)
 
 shapeless("crimson_sparkler", [
     {"item": "springfestival:golden_sparkler"},
@@ -463,7 +463,7 @@ shaped("roman_candle", [
     "G": {"item": "minecraft:gold_nugget"},
     "P": {"item": "minecraft:gunpowder"},
     "S": {"item": "minecraft:stick"}
-}, "springfestival:roman_candle", 2)
+}, "springfestival:roman_candle", 1)
 
 shaped("gatling_firework", [
     "CCC",

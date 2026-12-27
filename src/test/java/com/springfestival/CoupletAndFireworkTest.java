@@ -1,5 +1,7 @@
 package com.springfestival;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.springfestival.couplet.CoupletData;
 import com.springfestival.couplet.CoupletInk;
 import com.springfestival.couplet.CoupletPresets;
@@ -8,6 +10,11 @@ import com.springfestival.couplet.CoupletType;
 import com.springfestival.firework.FireworkPalette;
 import com.springfestival.firework.FireworkPattern;
 import org.junit.jupiter.api.Test;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Map;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -76,6 +83,47 @@ class CoupletAndFireworkTest {
         }
         for (CoupletInk ink : CoupletInk.values()) {
             assertSame(ink, CoupletInk.BY_ID.apply(ink.getId()));
+        }
+    }
+
+    @Test
+    void testRecipeResultCountsRespectMaxStackSize() throws Exception {
+        // Matches Item.Properties#stacksTo in ModItems.java (STRICT_CODEC rejects count > maxStackSize!)
+        Map<String, Integer> maxStacks = Map.ofEntries(
+                Map.entry("springfestival:red_paper", 64),
+                Map.entry("springfestival:gold_ink", 64),
+                Map.entry("springfestival:calligraphy_brush", 1),
+                Map.entry("springfestival:couplet_table", 64),
+                Map.entry("springfestival:chinese_lantern", 64),
+                Map.entry("springfestival:couplet_vertical", 16),
+                Map.entry("springfestival:couplet_horizontal", 16),
+                Map.entry("springfestival:fu_character", 16),
+                Map.entry("springfestival:golden_sparkler", 1),
+                Map.entry("springfestival:crimson_sparkler", 1),
+                Map.entry("springfestival:rainbow_sparkler", 1),
+                Map.entry("springfestival:roman_candle", 1),
+                Map.entry("springfestival:gatling_firework", 1),
+                Map.entry("springfestival:firework_cake", 16),
+                Map.entry("springfestival:grand_mortar", 16),
+                Map.entry("springfestival:fountain_firework", 16),
+                Map.entry("springfestival:firecracker_string", 32)
+        );
+        Path recipeDir = Path.of("src/main/resources/data/springfestival/recipe");
+        assertTrue(Files.isDirectory(recipeDir));
+        try (Stream<Path> files = Files.list(recipeDir)) {
+            int checked = 0;
+            for (Path p : files.filter(f -> f.toString().endsWith(".json")).toList()) {
+                JsonObject obj = JsonParser.parseString(Files.readString(p)).getAsJsonObject();
+                JsonObject res = obj.getAsJsonObject("result");
+                String id = res.get("id").getAsString();
+                int count = res.has("count") ? res.get("count").getAsInt() : 1;
+                assertTrue(maxStacks.containsKey(id), "Unknown recipe result item: " + id + " in " + p.getFileName());
+                int max = maxStacks.get(id);
+                assertTrue(count >= 1 && count <= max,
+                        "Recipe " + p.getFileName() + " outputs " + count + " of " + id + " but maxStackSize is " + max);
+                checked++;
+            }
+            assertEquals(18, checked);
         }
     }
 }
