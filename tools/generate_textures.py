@@ -81,6 +81,21 @@ def gen_red_paper():
         px[x, y] = GOLD_BRIGHT if (x + y) % 2 == 0 else GOLD_MID
     save(img, TEX_ITEM / "red_paper.png")
 
+def gen_red_envelope():
+    img = new_img()
+    d = ImageDraw.Draw(img)
+    d.rectangle((3, 1, 12, 14), fill=RED_MAIN, outline=RED_DARK)
+    d.line((4, 2, 4, 12), fill=RED_HIGH)
+    d.line((11, 3, 11, 13, 4, 13), fill=RED_DEEP)
+    d.polygon([(4, 2), (11, 2), (11, 4), (8, 7), (7, 7), (4, 4)], fill=RED_BRIGHT)
+    d.line([(4, 4), (7, 7), (8, 7), (11, 4)], fill=GOLD_MID)
+    d.line((4, 2, 11, 2), fill=RED_HIGH)
+    # Square-holed gold coin sealing the flap
+    d.rectangle((6, 6, 9, 9), fill=RED_DEEP, outline=GOLD_MAIN)
+    d.line((6, 8, 6, 6, 8, 6), fill=GOLD_BRIGHT)
+    d.point([(5, 11), (6, 12), (9, 12), (10, 11)], fill=GOLD_MAIN)
+    save(img, TEX_ITEM / "red_envelope.png")
+
 def gen_gold_ink():
     img = new_img()
     px = img.load()
@@ -772,6 +787,7 @@ def gen_logo():
 
 if __name__ == "__main__":
     gen_red_paper()
+    gen_red_envelope()
     gen_gold_ink()
     gen_calligraphy_brush()
     gen_couplet_scroll("couplet_vertical.png", horizontal=False, fu=False)
