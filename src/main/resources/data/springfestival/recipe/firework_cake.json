@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RPR",
+    "PGP",
+    "RPR"
+  ],
+  "key": {
+    "R": {
+      "item": "springfestival:red_paper"
+    },
+    "P": {
+      "item": "minecraft:gunpowder"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "springfestival:firework_cake",
+    "count": 1
+  }
+}

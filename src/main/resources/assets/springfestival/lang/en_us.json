@@ -1,0 +1,23 @@
+{
+  "itemGroup.springfestival": "Spring Festival Celebration",
+  "container.springfestival.couplet_table": "Couplet & Fu Writing Desk",
+  "item.springfestival.red_paper": "Gold-Flecked Red Paper",
+  "item.springfestival.gold_ink": "Gold Calligraphy Ink",
+  "item.springfestival.calligraphy_brush": "Calligraphy Brush",
+  "block.springfestival.couplet_table": "Couplet Writing Table",
+  "block.springfestival.chinese_lantern": "Festival Red Lantern",
+  "block.springfestival.couplet_vertical": "Vertical Couplet Scroll",
+  "block.springfestival.couplet_horizontal": "Horizontal Banner Scroll",
+  "block.springfestival.fu_character": "Fu Character Plaque",
+  "item.springfestival.golden_sparkler": "Golden Sparkler",
+  "item.springfestival.crimson_sparkler": "Crimson Sparkler",
+  "item.springfestival.rainbow_sparkler": "Rainbow Sparkler",
+  "item.springfestival.roman_candle": "Roman Candle",
+  "item.springfestival.gatling_firework": "Festive Gatling Firework",
+  "block.springfestival.firework_cake": "Grand 25-Shot Firework Cake",
+  "block.springfestival.grand_mortar": "Grand Aerial Mortar",
+  "block.springfestival.fountain_firework": "Starlight Fountain Firework",
+  "block.springfestival.firecracker_string": "Firecracker String",
+  "entity.springfestival.handheld_shell": "Handheld Firework Shell",
+  "entity.springfestival.grand_mortar_shell": "Grand Mortar Shell"
+}

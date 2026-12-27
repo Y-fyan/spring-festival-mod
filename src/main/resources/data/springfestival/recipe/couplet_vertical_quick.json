@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "R",
+    "I",
+    "R"
+  ],
+  "key": {
+    "R": {
+      "item": "springfestival:red_paper"
+    },
+    "I": {
+      "item": "springfestival:gold_ink"
+    }
+  },
+  "result": {
+    "id": "springfestival:couplet_vertical",
+    "count": 2
+  }
+}

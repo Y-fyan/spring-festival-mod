@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "RPR",
+    "GIG"
+  ],
+  "key": {
+    "C": {
+      "item": "springfestival:roman_candle"
+    },
+    "R": {
+      "item": "springfestival:red_paper"
+    },
+    "P": {
+      "item": "minecraft:gunpowder"
+    },
+    "G": {
+      "item": "minecraft:string"
+    },
+    "I": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "springfestival:gatling_firework",
+    "count": 1
+  }
+}

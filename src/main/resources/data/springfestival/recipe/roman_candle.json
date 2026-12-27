@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " RG",
+    "RPR",
+    "SR "
+  ],
+  "key": {
+    "R": {
+      "item": "springfestival:red_paper"
+    },
+    "G": {
+      "item": "minecraft:gold_nugget"
+    },
+    "P": {
+      "item": "minecraft:gunpowder"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "springfestival:roman_candle",
+    "count": 2
+  }
+}

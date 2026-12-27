@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GRG",
+    "RTR",
+    " R "
+  ],
+  "key": {
+    "R": {
+      "item": "springfestival:red_paper"
+    },
+    "T": {
+      "item": "minecraft:torch"
+    },
+    "G": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "result": {
+    "id": "springfestival:chinese_lantern",
+    "count": 2
+  }
+}

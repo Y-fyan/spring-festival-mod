@@ -1,0 +1,22 @@
+# Gradle & build outputs
+.gradle/
+build/
+run/
+repo/
+out/
+
+# IDE files
+.idea/
+*.iml
+.eclipse/
+.project
+.classpath
+.settings/
+.vscode/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
+*.pyc

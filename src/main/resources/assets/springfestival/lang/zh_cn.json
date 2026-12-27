@@ -1,0 +1,23 @@
+{
+  "itemGroup.springfestival": "新春岁禧",
+  "container.springfestival.couplet_table": "春联与福字书写台",
+  "item.springfestival.red_paper": "洒金红宣纸",
+  "item.springfestival.gold_ink": "鎏金墨汁",
+  "item.springfestival.calligraphy_brush": "狼毫年画笔",
+  "block.springfestival.couplet_table": "春联案几",
+  "block.springfestival.chinese_lantern": "大红宫灯",
+  "block.springfestival.couplet_vertical": "春联竖联",
+  "block.springfestival.couplet_horizontal": "春联横批",
+  "block.springfestival.fu_character": "新春福字",
+  "item.springfestival.golden_sparkler": "金辉仙女棒",
+  "item.springfestival.crimson_sparkler": "绯红仙女棒",
+  "item.springfestival.rainbow_sparkler": "七彩仙女棒",
+  "item.springfestival.roman_candle": "手持喷花筒（罗马烛光）",
+  "item.springfestival.gatling_firework": "新春加特林烟花",
+  "block.springfestival.firework_cake": "大型 25 发组合礼花箱",
+  "block.springfestival.grand_mortar": "巨型高空礼花炮筒",
+  "block.springfestival.fountain_firework": "满天星喷泉烟花",
+  "block.springfestival.firecracker_string": "新春连环挂鞭炮",
+  "entity.springfestival.handheld_shell": "手持礼花弹",
+  "entity.springfestival.grand_mortar_shell": "巨型礼花弹"
+}

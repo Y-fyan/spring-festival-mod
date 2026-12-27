@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "lit=false,spent=false": {
+      "model": "springfestival:block/firework_cake"
+    },
+    "lit=true,spent=false": {
+      "model": "springfestival:block/firework_cake"
+    },
+    "lit=false,spent=true": {
+      "model": "springfestival:block/firework_cake_spent"
+    },
+    "lit=true,spent=true": {
+      "model": "springfestival:block/firework_cake_spent"
+    }
+  }
+}

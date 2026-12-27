@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "springfestival:block/firecracker_string"
+    },
+    "lit=true": {
+      "model": "springfestival:block/firecracker_string"
+    }
+  }
+}

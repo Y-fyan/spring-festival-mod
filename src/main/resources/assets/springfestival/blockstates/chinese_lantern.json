@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "springfestival:block/chinese_lantern"
+    },
+    "hanging=true": {
+      "model": "springfestival:block/chinese_lantern_hanging"
+    }
+  }
+}

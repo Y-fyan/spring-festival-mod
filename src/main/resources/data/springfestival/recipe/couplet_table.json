@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RBI",
+    "PPP",
+    "P P"
+  ],
+  "key": {
+    "R": {
+      "item": "springfestival:red_paper"
+    },
+    "B": {
+      "item": "springfestival:calligraphy_brush"
+    },
+    "I": {
+      "item": "springfestival:gold_ink"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "id": "springfestival:couplet_table",
+    "count": 1
+  }
+}

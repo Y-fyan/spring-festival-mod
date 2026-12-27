@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "springfestival:block/grand_mortar"
+    },
+    "lit=true": {
+      "model": "springfestival:block/grand_mortar"
+    }
+  }
+}

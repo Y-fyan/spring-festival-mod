@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "springfestival:block/fountain_firework"
+    },
+    "lit=true": {
+      "model": "springfestival:block/fountain_firework"
+    }
+  }
+}
